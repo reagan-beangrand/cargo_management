@@ -1,0 +1,239 @@
+{
+ "actions": [],
+ "allow_events_in_timeline": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "prompt",
+ "creation": "2020-06-14 12:54:12.963505",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "departure_date",
+  "expected_arrival_date",
+  "arrival_date",
+  "column_break_crqf",
+  "column_break_2",
+  "transportation",
+  "status",
+  "mute_emails",
+  "section_break_n2zav",
+  "warehouse_lines",
+  "sb_0",
+  "cargo_shipment_lines",
+  "additional_information_section",
+  "pieces",
+  "section_break_mukh7",
+  "estimated_gross_weight_by_warehouse_in_pounds",
+  "column_break_sd4xs",
+  "estimated_gross_weight_by_carriers_in_pounds"
+ ],
+ "fields": [
+  {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Awaiting Departure\nIn Transit\nSorting\nFinished",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "mute_emails",
+   "fieldtype": "Check",
+   "label": "Don't Send Emails",
+   "print_hide": 1
+  },
+  {
+   "bold": 1,
+   "default": "now",
+   "description": "Real departure date of cargo shipment to his final destination.",
+   "fieldname": "departure_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Departure Date",
+   "reqd": 1
+  },
+  {
+   "description": "Count of pieces(boxes) provided by the warehouse (if available).",
+   "fieldname": "pieces",
+   "fieldtype": "Int",
+   "in_preview": 1,
+   "label": "Pieces"
+  },
+  {
+   "fieldname": "sb_0",
+   "fieldtype": "Section Break",
+   "label": "Packing List"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "cargo_shipment_lines",
+   "fieldtype": "Table",
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "options": "Cargo Shipment Line",
+   "read_only_depends_on": "eval: doc.status == 'Finished';",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expected_arrival_date",
+   "fieldtype": "Date",
+   "label": "Expected Arrival Date"
+  },
+  {
+   "bold": 1,
+   "description": "Real arrival date of cargo shipment to his final destination.",
+   "fieldname": "arrival_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Arrival Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "additional_information_section",
+   "fieldtype": "Tab Break",
+   "label": "Additional Information"
+  },
+  {
+   "bold": 1,
+   "description": "Estimated gross weight (in pounds) of the packages provided by the warehouse (if available).",
+   "fieldname": "estimated_gross_weight_by_warehouse_in_pounds",
+   "fieldtype": "Float",
+   "label": "Estimated Gross Weight by Warehouse (in pounds)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "description": "Estimated gross weight of the packages as measured by the carriers (if available).",
+   "fieldname": "estimated_gross_weight_by_carriers_in_pounds",
+   "fieldtype": "Float",
+   "label": "Estimated Gross Weight by Carriers (in pounds)",
+   "read_only": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
+   "default": "Sea",
+   "fieldname": "transportation",
+   "fieldtype": "Select",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Transportation",
+   "options": "Sea\nAir",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "warehouse_lines",
+   "fieldtype": "Table",
+   "options": "Cargo Shipment Warehouse"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_n2zav",
+   "fieldtype": "Section Break",
+   "label": "Warehouse Receipts"
+  },
+  {
+   "fieldname": "column_break_sd4xs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_mukh7",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_crqf",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "is_calendar_and_gantt": 1,
+ "links": [
+  {
+   "group": "Parcel",
+   "link_doctype": "Parcel",
+   "link_fieldname": "cargo_shipment"
+  },
+  {
+   "group": "Cargo Shipment",
+   "link_doctype": "Cargo Shipment Receipt",
+   "link_fieldname": "cargo_shipment"
+  },
+  {
+   "group": "Purchase",
+   "link_doctype": "Purchase Invoice",
+   "link_fieldname": "custom_cargo_shipment"
+  }
+ ],
+ "modified": "2025-01-14 19:36:40.890321",
+ "modified_by": "Administrator",
+ "module": "Shipment Management",
+ "name": "Cargo Shipment",
+ "naming_rule": "Set by user",
+ "nsm_parent_field": "parent_shipment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Item Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Desk User",
+   "share": 1
+  }
+ ],
+ "show_name_in_global_search": 1,
+ "show_preview_popup": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

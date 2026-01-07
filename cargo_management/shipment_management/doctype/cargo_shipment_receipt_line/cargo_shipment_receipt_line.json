@@ -1,0 +1,395 @@
+{
+ "actions": [],
+ "creation": "2020-11-03 17:04:43.949612",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_bhmz",
+  "content",
+  "consignee",
+  "consignee_name",
+  "column_break_5",
+  "customer",
+  "customer_name",
+  "item_code",
+  "gross_weight",
+  "default_weight",
+  "billable_qty_or_weight",
+  "section_break_inag",
+  "column_break_glou",
+  "most_used_item_code_2",
+  "most_used_item_code_3",
+  "column_break_lhsi",
+  "most_used_item_code_4",
+  "most_used_item_code_5",
+  "most_used_item_code_6",
+  "column_break_iofs",
+  "most_used_item_code_7",
+  "most_used_item_code_8",
+  "column_break_ntae",
+  "most_used_item_code_9",
+  "most_used_item_code_10",
+  "column_break_dkma",
+  "most_used_item_code_11",
+  "most_used_item_code_12",
+  "column_break_yati",
+  "most_used_item_code_1",
+  "most_used_item_code_13",
+  "most_used_item_code_14",
+  "most_used_item_code_15",
+  "section_break_wljv",
+  "column_break_lraq",
+  "package",
+  "package_2",
+  "carrier_est_weight",
+  "column_break_yudf",
+  "transportation",
+  "assisted_purchase",
+  "shipper",
+  "section_break_7",
+  "sales_invoice",
+  "column_break_9",
+  "warehouse_receipt",
+  "column_break_12",
+  "item_price"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "package",
+   "fieldtype": "Link",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Package",
+   "options": "Parcel",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "columns": 2,
+   "fetch_from": "customer.customer_name",
+   "fetch_if_empty": 1,
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Shipper Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text Editor",
+   "in_list_view": 1,
+   "label": "Content",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "options": "Item"
+  },
+  {
+   "bold": 1,
+   "columns": 1,
+   "description": "Gross weight of the package.",
+   "fieldname": "gross_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Gross Weight",
+   "non_negative": 1
+  },
+  {
+   "collapsible": 1,
+   "collapsible_depends_on": "sales_invoice",
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "description": "TODO: Validate this rule: eval: doc.package == null || doc.customer_name != null",
+   "fetch_from": "package.shipper",
+   "fetch_if_empty": 1,
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_global_search": 1,
+   "label": "Shipper",
+   "options": "Customer",
+   "search_index": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice"
+  },
+  {
+   "bold": 1,
+   "columns": 1,
+   "description": "Estimated weight of the package as measured by the carrier",
+   "fetch_from": "package.carrier_est_weight",
+   "fieldname": "carrier_est_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Carrier estimated weight (in pounds)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "item_price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Item Price",
+   "non_negative": 1,
+   "options": "USD"
+  },
+  {
+   "description": "Quantity or Weight in Pounds.",
+   "fieldname": "billable_qty_or_weight",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "Billable Quantity"
+  },
+  {
+   "fieldname": "warehouse_receipt",
+   "fieldtype": "Link",
+   "label": "Warehouse Receipt",
+   "options": "Warehouse Receipt"
+  },
+  {
+   "columns": 1,
+   "depends_on": "eval: doc.package != doc.package_2;",
+   "fetch_from": "package.tracking_number",
+   "fieldname": "package_2",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Package 2",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fetch_from": "package.transportation",
+   "fieldname": "transportation",
+   "fieldtype": "Select",
+   "label": "Transportation",
+   "options": "Air\nSea",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval: doc.assisted_purchase == true;",
+   "fetch_from": "package.assisted_purchase",
+   "fieldname": "assisted_purchase",
+   "fieldtype": "Check",
+   "label": "Assisted Purchase",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "package.shipper",
+   "fieldname": "shipper",
+   "fieldtype": "Link",
+   "label": "Shipper",
+   "options": "Brand",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_wljv",
+   "fieldtype": "Section Break",
+   "hide_border": 1
+  },
+  {
+   "fieldname": "column_break_yudf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_bhmz",
+   "fieldtype": "Section Break",
+   "hide_border": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_1",
+   "fieldtype": "Button",
+   "label": "Varios - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "default_weight",
+   "fieldtype": "Button",
+   "label": "1 Libra"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_2",
+   "fieldtype": "Button",
+   "label": "Ropa - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_3",
+   "fieldtype": "Button",
+   "label": "Zapatos - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_4",
+   "fieldtype": "Button",
+   "label": "Cosmeticos - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_5",
+   "fieldtype": "Button",
+   "label": "Skincare - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_6",
+   "fieldtype": "Button",
+   "label": "Perfumes - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_7",
+   "fieldtype": "Button",
+   "label": "Peluches - PESO"
+  },
+  {
+   "fieldname": "section_break_inag",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "column_break_glou",
+   "fieldtype": "Column Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "column_break_lhsi",
+   "fieldtype": "Column Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "column_break_iofs",
+   "fieldtype": "Column Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "column_break_ntae",
+   "fieldtype": "Column Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "column_break_dkma",
+   "fieldtype": "Column Break",
+   "hidden": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_8",
+   "fieldtype": "Button",
+   "label": "Juguetes - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_9",
+   "fieldtype": "Button",
+   "label": "Reloj - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_10",
+   "fieldtype": "Button",
+   "label": "Electronicos - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_11",
+   "fieldtype": "Button",
+   "label": "Salud y Hogar - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_12",
+   "fieldtype": "Button",
+   "label": "Vitaminas y Suplementos - PESO"
+  },
+  {
+   "fieldname": "column_break_yati",
+   "fieldtype": "Column Break",
+   "hidden": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_13",
+   "fieldtype": "Button",
+   "label": "Repuestos - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_14",
+   "fieldtype": "Button",
+   "label": "Repuesto Auto - PESO"
+  },
+  {
+   "bold": 1,
+   "fieldname": "most_used_item_code_15",
+   "fieldtype": "Button",
+   "label": "Repuestos Moto - PESO"
+  },
+  {
+   "fieldname": "column_break_lraq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "package.customer",
+   "fieldname": "consignee",
+   "fieldtype": "Link",
+   "label": "Consignee",
+   "options": "Customer"
+  },
+  {
+   "bold": 1,
+   "columns": 2,
+   "fetch_from": "consignee.customer_name",
+   "fetch_if_empty": 1,
+   "fieldname": "consignee_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Consignee Name",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2025-11-25 17:33:34.633295",
+ "modified_by": "Administrator",
+ "module": "Shipment Management",
+ "name": "Cargo Shipment Receipt Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

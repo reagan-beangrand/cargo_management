@@ -1,0 +1,534 @@
+{
+ "actions": [],
+ "allow_events_in_timeline": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format:{tracking_number}",
+ "creation": "2020-06-12 19:06:49.803202",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tracking_number",
+  "carrier",
+  "column_break_1",
+  "customer",
+  "customer_name",
+  "column_break_2",
+  "transportation",
+  "status",
+  "sub_status",
+  "extra_services_section",
+  "column_break_mpgh",
+  "column_break_uyaz",
+  "assisted_purchase",
+  "column_break_xquh",
+  "residential_address",
+  "column_break_loiy",
+  "additional_data_from_carrier_section",
+  "carrier_est_delivery",
+  "carrier_real_delivery",
+  "column_break_3",
+  "carrier_est_weight",
+  "signed_by",
+  "section_break_1",
+  "carrier_status",
+  "carrier_status_detail",
+  "carrier_last_detail",
+  "content_section",
+  "content",
+  "totals_section",
+  "column_break_5tood",
+  "est_departure",
+  "est_delivery_1",
+  "est_delivery_2",
+  "column_break_4",
+  "shipper",
+  "order_number",
+  "order_date",
+  "notes",
+  "column_break_5",
+  "shipping_amount",
+  "has_taxes",
+  "total",
+  "links_section",
+  "cargo_shipment",
+  "explained_status",
+  "easypost_id",
+  "column_break_fkrx",
+  "warehouse_receipt"
+ ],
+ "fields": [
+  {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
+   "columns": 4,
+   "fieldname": "tracking_number",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Tracking Number",
+   "no_copy": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "search_index": 1
+  },
+  {
+   "bold": 1,
+   "depends_on": "customer",
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "default": "Unknown",
+   "fieldname": "carrier",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Carrier",
+   "no_copy": 1,
+   "options": "Drop Off\nPick Up\nUnknown\nAmazon\nUSPS\nUPS\nDHL\nFedEx\nOnTrac\nGOFO Express\nCainiao\nSpeedX\nSF Express\nYanwen\nYunExpress\nSunYou\nPitney Bowes\nVeho",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "columns": 2,
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Awaiting Receipt\nAwaiting Confirmation\nIn Extraordinary Confirmation\nAwaiting Departure\nIn Transit\nIn Customs\nSorting\nTo Bill\nUnpaid\nFor Delivery or Pickup\nFinished\nCancelled\nNever Arrived\nReturned to Sender",
+   "search_index": 1
+  },
+  {
+   "collapsible": 1,
+   "collapsible_depends_on": "carrier_status",
+   "fieldname": "additional_data_from_carrier_section",
+   "fieldtype": "Section Break",
+   "label": "Additional Data from Carrier"
+  },
+  {
+   "description": "Estimated delivery date provided by the carrier",
+   "fieldname": "carrier_est_delivery",
+   "fieldtype": "Datetime",
+   "label": "Carrier estimated delivery date"
+  },
+  {
+   "bold": 1,
+   "description": "Delivery date time (timezone aware) provided by the carrier",
+   "fieldname": "carrier_real_delivery",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Carrier real delivery date",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "depends_on": "eval: doc.carrier_est_weight > 0.00;",
+   "description": "Estimated weight of the package as measured by the carrier",
+   "fieldname": "carrier_est_weight",
+   "fieldtype": "Float",
+   "label": "Carrier estimated weight (in pounds)",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "depends_on": "eval: !doc.__islocal;",
+   "description": "Current status of the package",
+   "fieldname": "carrier_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Carrier status",
+   "options": "Unknown\nPre Transit\nIn Transit\nOut For Delivery\nAvailable For Pickup\nDelivered\nReturn To Sender\nFailure\nCancelled\nError",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "bold": 1,
+   "description": "Additional details about the current status",
+   "fieldname": "carrier_status_detail",
+   "fieldtype": "Data",
+   "label": "Carrier status detail",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "description": "The name of the person who signed for the package",
+   "fieldname": "signed_by",
+   "fieldtype": "Data",
+   "label": "Signed by",
+   "read_only": 1
+  },
+  {
+   "fieldname": "carrier_last_detail",
+   "fieldtype": "Small Text",
+   "label": "Carrier last detail",
+   "read_only": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
+   "description": "Store that sends the package",
+   "fieldname": "shipper",
+   "fieldtype": "Link",
+   "label": "Shipper",
+   "options": "Brand"
+  },
+  {
+   "description": "Additional Notes",
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "max_height": "6rem"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "order_number",
+   "fieldtype": "Data",
+   "label": "Number of Order"
+  },
+  {
+   "fieldname": "content_section",
+   "fieldtype": "Section Break",
+   "hide_border": 1
+  },
+  {
+   "allow_bulk_edit": 1,
+   "fieldname": "content",
+   "fieldtype": "Table",
+   "label": "Content",
+   "options": "Parcel Content"
+  },
+  {
+   "bold": 1,
+   "description": "Total Order Value",
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "label": "Total(Amt)",
+   "non_negative": 1,
+   "options": "USD",
+   "read_only": 1
+  },
+  {
+   "description": "Required to fetch data after an easypost tracking number is created",
+   "fieldname": "easypost_id",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Easypost ID",
+   "no_copy": 1,
+   "print_hide": 1,
+   "report_hide": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "shipping_amount",
+   "fieldtype": "Currency",
+   "label": "Shipping Amount",
+   "non_negative": 1,
+   "options": "USD"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
+   "default": "0",
+   "description": "Package was purchased using Shopping Assistance Service",
+   "fieldname": "assisted_purchase",
+   "fieldtype": "Check",
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Assisted Purchase",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "cargo_shipment",
+   "fieldtype": "Link",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Cargo Shipment",
+   "options": "Cargo Shipment",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
+   "fieldname": "extra_services_section",
+   "fieldtype": "Section Break",
+   "label": "Services"
+  },
+  {
+   "fieldname": "totals_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
+   "columns": 2,
+   "default": "Sea",
+   "fieldname": "transportation",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Transportation",
+   "options": "Sea\nAir",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "collapsible": 1,
+   "collapsible_depends_on": "eval: in_list(['Sorting', 'Available to Pickup'], doc.status)",
+   "fieldname": "links_section",
+   "fieldtype": "Section Break",
+   "label": "Links"
+  },
+  {
+   "fieldname": "explained_status",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "is_virtual": 1,
+   "label": "Explained Status",
+   "print_hide": 1,
+   "read_only": 1,
+   "report_hide": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_taxes",
+   "fieldtype": "Check",
+   "label": "Taxes"
+  },
+  {
+   "fieldname": "column_break_5tood",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "bold": 1,
+   "default": "0",
+   "description": "Package was sent to a Residential Address(Non Freight Forwarder)",
+   "fieldname": "residential_address",
+   "fieldtype": "Check",
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Residential Address"
+  },
+  {
+   "fieldname": "column_break_xquh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "est_delivery_1",
+   "fieldtype": "Date",
+   "label": "Estimated Delivery Date (Earliest)"
+  },
+  {
+   "fieldname": "est_delivery_2",
+   "fieldtype": "Date",
+   "label": "Estimated Delivery Date (Latest)"
+  },
+  {
+   "fieldname": "column_break_mpgh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_uyaz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_loiy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Date on which it will be shipped",
+   "fieldname": "est_departure",
+   "fieldtype": "Date",
+   "label": "Estimated Departure Date"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "order_date",
+   "fieldtype": "Date",
+   "label": "Purchase Date"
+  },
+  {
+   "bold": 1,
+   "columns": 2,
+   "fieldname": "sub_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Sub Status",
+   "no_copy": 1,
+   "options": "\nAt Origin\nDelayed"
+  },
+  {
+   "fieldname": "column_break_fkrx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "warehouse_receipt",
+   "fieldtype": "Link",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Warehouse Receipt",
+   "options": "Warehouse Receipt",
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "links": [
+  {
+   "group": "Warehouse",
+   "link_doctype": "Warehouse Receipt",
+   "link_fieldname": "parcel"
+  },
+  {
+   "group": "Cargo Shipment",
+   "link_doctype": "Cargo Shipment",
+   "link_fieldname": "package"
+  },
+  {
+   "group": "Cargo Shipment",
+   "link_doctype": "Cargo Shipment Receipt",
+   "link_fieldname": "package"
+  },
+  {
+   "group": "Selling",
+   "link_doctype": "Sales Order",
+   "link_fieldname": "package"
+  },
+  {
+   "group": "Selling",
+   "link_doctype": "Sales Invoice",
+   "link_fieldname": "package"
+  }
+ ],
+ "modified": "2025-10-28 08:21:55.629110",
+ "modified_by": "Administrator",
+ "module": "Parcel Management",
+ "name": "Parcel",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Item Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Sales Manager",
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Desk User",
+   "share": 1
+  }
+ ],
+ "quick_entry": 1,
+ "row_format": "Dynamic",
+ "search_fields": "tracking_number,customer_name",
+ "show_name_in_global_search": 1,
+ "show_preview_popup": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "tracking_number",
+ "track_changes": 1
+}
